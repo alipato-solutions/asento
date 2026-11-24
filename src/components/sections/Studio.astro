@@ -1,0 +1,96 @@
+---
+import { Image } from 'astro:assets';
+import Icon from '../ui/Icon.astro';
+import Logo from '../ui/Logo.astro';
+import { images } from '../../data/images';
+import { stats } from '../../data/studio';
+
+const intro =
+	'We transform ideas into purposeful spaces, and deliver every project with precision, creativity and commitment.';
+const words = intro.split(' ');
+---
+
+<section id="studio" aria-labelledby="studio-title">
+	<div class="frame">
+		<p class="intro__text" data-reveal="words">
+			{
+				words.map((w, i) => (
+					<>
+						<span class="wd" style={`--wi:${i}`}>
+							{w}
+						</span>{' '}
+					</>
+				))
+			}
+		</p>
+
+		<div class="rule" data-reveal="rule"><span class="rule__mk" style="--x:50%"></span></div>
+
+		<div class="bento intro-bento">
+			<div class="b-stat" data-reveal>
+				<div class="b-stat__row">
+					<span class="b-stat__mark" aria-hidden="true"><Logo /></span>
+					<span class="b-stat__value"><span data-count={stats[0].value}>{stats[0].value}</span>{stats[0].suffix}</span>
+				</div>
+				<p>{stats[0].label}</p>
+			</div>
+
+			<div class="b-img">
+				<div class="media" data-reveal="mask">
+					<Image
+						src={images.studioA}
+						alt="A white modern house with timber soffits cantilevered over a rocky slope"
+						widths={[400, 700]}
+						sizes="(max-width: 1000px) 50vw, 20vw"
+					/>
+				</div>
+			</div>
+
+			<div class="b-img b-tall">
+				<div class="media" data-reveal="mask" style="--i:1">
+					<Image
+						src={images.studioB}
+						alt="A thatched-roof villa at dusk with a glowing plunge pool"
+						widths={[500, 900, 1300]}
+						sizes="(max-width: 560px) 100vw, (max-width: 1000px) 50vw, 26vw"
+					/>
+				</div>
+			</div>
+
+			<div class="b-copy">
+				<h2 class="h2 lines" id="studio-title" data-reveal="lines">
+					<span class="ln"><span style="--l:0">One firm, from</span></span>
+					<span class="ln it"><span style="--l:1">first idea to final key</span></span>
+				</h2>
+				<div class="b-copy__foot">
+					<p data-reveal style="--i:1">
+						Asento is a multidisciplinary firm led by a registered and licensed architect. We design homes, resorts
+						and commercial spaces, build them, manage them through construction, and help owners list them.
+					</p>
+					<a class="btn" href="#contact" data-reveal style="--i:2" data-magnetic>
+						Discuss your project
+						<span class="btn__icon"><Icon name="arrow-right" /></span>
+					</a>
+				</div>
+			</div>
+
+			<div class="b-img">
+				<div class="media" data-reveal="mask" style="--i:2">
+					<Image
+						src={images.studioC}
+						alt="A jewellery showroom with curved glass display counters and velvet chairs"
+						widths={[400, 700]}
+						sizes="(max-width: 1000px) 50vw, 22vw"
+					/>
+				</div>
+			</div>
+
+			<div class="b-stat b-stat--low" data-reveal style="--i:1">
+				<span class="b-stat__value"><span data-count={stats[1].value}>{stats[1].value}</span>{stats[1].suffix}</span>
+				<p>{stats[1].label}</p>
+			</div>
+		</div>
+
+		<div class="rule" data-reveal="rule"></div>
+	</div>
+</section>

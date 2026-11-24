@@ -1,0 +1,24 @@
+---
+/**
+ * Asento mark: a black roof-line chevron with a gold stroke, redrawn as SVG from images/logo.jpg.
+ * The chevron uses currentColor so it can sit on light or dark backgrounds; the stroke is always gold.
+ */
+interface Props {
+	class?: string;
+	title?: string;
+}
+
+const { class: className, title } = Astro.props;
+---
+
+<svg
+	class={className}
+	viewBox="0 0 614 407"
+	role={title ? 'img' : undefined}
+	aria-hidden={title ? undefined : 'true'}
+	aria-label={title}
+	focusable="false"
+>
+	<path fill="currentColor" d="M0 407 308 0l306 407H514L308 115 98 407z"></path>
+	<path fill="var(--gold, #c1953e)" d="M160 407 306 202h64L232 407z"></path>
+</svg>

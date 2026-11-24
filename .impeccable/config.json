@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "gradient-text",
+        "value": "*",
+        "files": [
+          "src/styles/layout/footer.css"
+        ],
+        "createdAt": "2026-11-24T05:46:51.102Z",
+        "reason": "Claude: remaining instance is the aria-hidden giant 'Asento' watermark (.cine__giant), a decorative outline fade carried over from the template the user asked to recreate; not readable text"
+      }
+    ]
+  }
+}

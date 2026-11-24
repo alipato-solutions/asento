@@ -1,0 +1,95 @@
+---
+import { Image } from 'astro:assets';
+import Icon from '../ui/Icon.astro';
+import Logo from '../ui/Logo.astro';
+import { images } from '../../data/images';
+import { cityLine, studio } from '../../data/studio';
+
+// Headline: a sans line and an italic serif line, split into words for the load animation.
+const sans = 'Ideas turned into'.split(' ');
+const serif = 'purposeful spaces.'.split(' ');
+
+/*
+ * Annotation hotspots, as fractions of the hero photo (1448 × 1086).
+ * hero.ts maps them onto the cropped, object-fit: cover image and draws the connector lines.
+ * If you replace the photo, update these and IMG_RATIO / IMG_POS_Y in scripts/features/hero.ts.
+ */
+const spots = [
+	{ id: 'a', x: 0.8, y: 0.33 },
+	{ id: 'b', x: 0.3, y: 0.6 },
+];
+---
+
+<section class="hero" id="top" aria-labelledby="hero-title" data-hero>
+	<div class="hero__media" data-hero-media>
+		<Image
+			src={images.hero}
+			alt="A white two-storey house at dusk with a timber-lined roof overhang, glass balcony and warm wall lights"
+			widths={[768, 1100, 1448]}
+			sizes="100vw"
+			loading="eager"
+			fetchpriority="high"
+			data-hero-img
+		/>
+	</div>
+
+	<div class="hero__top">
+		<h1 class="hero__title" id="hero-title">
+			{
+				sans.map((w, i) => (
+					<>
+						<span class="w">
+							<span style={`--w:${i}`}>{w}</span>
+						</span>{' '}
+					</>
+				))
+			}
+			<br />
+			{
+				serif.map((w, i) => (
+					<>
+						<span class="w it">
+							<span style={`--w:${i + sans.length}`}>{w}</span>
+						</span>{' '}
+					</>
+				))
+			}
+		</h1>
+		<a class="btn btn--light" href="#contact" data-hero-fade style="--i:0" data-magnetic>
+			Start your project
+			<span class="btn__icon">
+				<Icon name="arrow-right" />
+			</span>
+		</a>
+	</div>
+
+	<p class="hero__founded" data-hero-fade style="--i:1">
+		Based in
+		<strong>{cityLine}</strong>
+	</p>
+
+	<div class="hero__annotations">
+		<svg class="hero__lines" aria-hidden="true" data-hero-lines>
+			<line data-line="a"></line>
+			<line data-line="b"></line>
+		</svg>
+		{spots.map((s) => <span class="hotspot" data-spot={s.id} data-x={s.x} data-y={s.y} aria-hidden="true" />)}
+
+		<article class="note note--a" data-note="a" data-anchor="left">
+			<h2>Designed to the detail</h2>
+			<p>Deep timber soffits, glass balconies and warm lighting, all drawn before a single post goes up.</p>
+		</article>
+		<article class="note note--b" data-note="b" data-anchor="top">
+			<h2>Designed and built</h2>
+			<p>One firm carries the plans from first sketch through construction to turnover.</p>
+		</article>
+	</div>
+
+	<div class="hero__proof" data-hero-fade style="--i:2">
+		<div class="hero__proof-row">
+			<span class="hero__proof-mark" aria-hidden="true"><Logo /></span>
+			<strong>Licensed</strong>
+		</div>
+		<span>{studio.credential}</span>
+	</div>
+</section>

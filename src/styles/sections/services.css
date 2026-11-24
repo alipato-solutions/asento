@@ -1,0 +1,106 @@
+/* ==========================================================================
+   Services — staggered checkerboard
+   ========================================================================== */
+
+.services-grid {
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+	grid-template-rows: auto auto;
+}
+
+.svc-slot,
+.svc {
+	grid-column: var(--c);
+	grid-row: var(--r);
+}
+
+.svc-slot {
+	min-height: 1px;
+}
+
+.svc {
+	display: flex;
+	flex-direction: column;
+	padding: 10px 10px 22px;
+}
+
+.svc .media {
+	aspect-ratio: 16 / 10;
+}
+
+.svc:hover .media img {
+	transform: scale(1.04);
+}
+
+.svc__num {
+	margin-top: 18px;
+	padding-inline: 8px;
+}
+
+.svc__title {
+	padding-inline: 8px;
+	font-size: 1.05rem;
+	font-weight: 500;
+	letter-spacing: -0.015em;
+}
+
+.svc__more {
+	display: grid;
+	grid-template-rows: 1fr;
+	padding-inline: 8px;
+	transition: grid-template-rows var(--dur-std) var(--ease-out);
+}
+
+.svc__more > div {
+	overflow: hidden;
+}
+
+.svc__more p {
+	padding-top: 10px;
+	font-size: var(--fs-sm);
+	color: var(--grey);
+}
+
+.svc__tags {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+	padding-top: 12px;
+}
+
+.svc__tags li {
+	padding: 4px 10px;
+	border: 1px solid var(--line-strong);
+	border-radius: 999px;
+	font-size: 0.72rem;
+}
+
+
+.svc-slot--label {
+	display: flex;
+	align-items: flex-end;
+	padding: 22px 18px;
+	font-size: var(--fs-xs);
+	color: var(--grey);
+}
+
+@media (max-width: 900px) {
+	.services-grid {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		grid-template-rows: none;
+	}
+
+	.svc-slot {
+		display: none;
+	}
+
+	.svc {
+		grid-column: auto;
+		grid-row: auto;
+	}
+}
+
+@media (max-width: 520px) {
+	.services-grid {
+		grid-template-columns: 1fr;
+	}
+}

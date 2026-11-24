@@ -1,0 +1,83 @@
+/* ==========================================================================
+   Back to top
+   ========================================================================== */
+
+.to-top {
+	position: fixed;
+	right: clamp(16px, 2.4vw, 32px);
+	bottom: clamp(16px, 2.4vw, 32px);
+	z-index: 80;
+	display: grid;
+	place-items: center;
+	width: 54px;
+	height: 54px;
+	border-radius: 50%;
+	background: var(--black);
+	color: #fff;
+	opacity: 0;
+	visibility: hidden;
+	transform: translateY(16px) scale(0.8);
+	transition:
+		opacity var(--dur-std) ease,
+		transform var(--dur-std) var(--ease-back),
+		visibility 0s linear var(--dur-std),
+		background-color var(--dur-std) ease;
+}
+
+.to-top.is-visible {
+	opacity: 1;
+	visibility: visible;
+	transform: none;
+	transition:
+		opacity var(--dur-std) ease,
+		transform var(--dur-std) var(--ease-back),
+		visibility 0s,
+		background-color var(--dur-std) ease;
+}
+
+.to-top:hover {
+	background: var(--gold);
+	color: var(--on-gold);
+}
+
+.to-top svg.to-top__ring {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	transform: rotate(-90deg);
+}
+
+.to-top__ring circle {
+	fill: none;
+	stroke-width: 1.5;
+}
+
+.to-top__ring .track {
+	stroke: rgb(255 255 255 / 0.18);
+}
+
+.to-top__ring .bar {
+	stroke: var(--gold);
+	stroke-dasharray: 163.36;
+	stroke-dashoffset: calc(163.36 * (1 - var(--p, 0)));
+}
+
+.to-top:hover .to-top__ring .bar {
+	stroke: #fff;
+}
+
+.to-top__arrow {
+	width: 16px;
+	height: 16px;
+	transition: transform var(--dur-std) var(--ease-out);
+}
+
+.to-top:hover .to-top__arrow {
+	transform: translateY(-3px);
+}
+
+.menu-open .to-top {
+	opacity: 0;
+	visibility: hidden;
+}

@@ -1,0 +1,162 @@
+/* ---------- Buttons ----------
+   Pill with a circular arrow; on hover the circle expands to fill the pill. */
+
+.btn {
+	--bg: var(--black);
+	--fg: #fff;
+	--dot: var(--gold);
+	--dot-fg: var(--on-gold);
+	--hover-fg: var(--on-gold);
+	position: relative;
+	isolation: isolate;
+	display: inline-flex;
+	align-items: center;
+	gap: 18px;
+	min-height: 50px;
+	padding: 5px 5px 5px 22px;
+	border-radius: 999px;
+	background: var(--bg);
+	color: var(--fg);
+	font-size: var(--fs-sm);
+	font-weight: 500;
+	white-space: nowrap;
+	overflow: hidden;
+	transition: color var(--dur-std) var(--ease-out);
+}
+
+.btn::before {
+	content: '';
+	position: absolute;
+	right: 5px;
+	top: 50%;
+	width: 40px;
+	height: 40px;
+	margin-top: -20px;
+	border-radius: 50%;
+	background: var(--dot);
+	z-index: -1;
+	transition: transform var(--dur-std) var(--spring-standard);
+}
+
+.btn:hover::before,
+.btn:focus-visible::before {
+	transform: scale(9);
+}
+
+.btn:hover,
+.btn:focus-visible {
+	color: var(--hover-fg);
+}
+
+.btn__icon {
+	display: grid;
+	place-items: center;
+	width: 40px;
+	height: 40px;
+	border-radius: 50%;
+	color: var(--dot-fg);
+	overflow: hidden;
+}
+
+.btn__icon svg {
+	width: 14px;
+	height: 14px;
+	transform: rotate(-45deg);
+	transition: transform var(--dur-std) var(--ease-out);
+}
+
+.btn:hover .btn__icon svg,
+.btn:focus-visible .btn__icon svg {
+	transform: rotate(0deg);
+}
+
+.btn--light {
+	--bg: #fff;
+	--fg: var(--ink);
+	--dot: var(--gold);
+	--dot-fg: var(--on-gold);
+	--hover-fg: var(--on-gold);
+}
+
+.btn--gold {
+	--bg: var(--gold);
+	--fg: var(--on-gold);
+	--dot: var(--black);
+	--dot-fg: var(--gold);
+	--hover-fg: #fff;
+}
+
+.btn--sm {
+	min-height: 42px;
+	padding-left: 18px;
+	gap: 14px;
+}
+
+.btn--sm::before {
+	width: 32px;
+	height: 32px;
+	margin-top: -16px;
+}
+
+.btn--sm .btn__icon {
+	width: 32px;
+	height: 32px;
+}
+
+.btn[disabled] {
+	opacity: 0.6;
+	pointer-events: none;
+}
+
+.btn__arrow {
+	display: grid;
+	place-items: center;
+}
+
+.btn .spinner {
+	display: none;
+	width: 14px;
+	height: 14px;
+	border: 1.5px solid currentColor;
+	border-right-color: transparent;
+	border-radius: 50%;
+	animation: spin var(--dur-section) linear infinite;
+}
+
+.btn.is-loading .spinner {
+	display: block;
+}
+
+.btn.is-loading .btn__arrow {
+	display: none;
+}
+
+@keyframes spin {
+	to {
+		transform: rotate(360deg);
+	}
+}
+
+.icon-btn {
+	display: inline-grid;
+	place-items: center;
+	width: 46px;
+	height: 46px;
+	border: 1px solid var(--line-strong);
+	border-radius: 50%;
+	transition:
+		background-color var(--dur-std) ease,
+		color var(--dur-std) ease,
+		border-color var(--dur-std) ease;
+}
+
+.icon-btn:hover {
+	background: var(--gold);
+	border-color: var(--gold);
+	color: var(--on-gold);
+}
+
+.icon-btn svg {
+	width: 16px;
+	height: 16px;
+}

@@ -1,0 +1,235 @@
+/* ==========================================================================
+   Process — horizontal accordion over a black band
+   ========================================================================== */
+
+.process {
+	background: linear-gradient(180deg, var(--mist) 0, var(--mist) 62%, var(--black) 62%);
+}
+
+.process__head {
+	padding-top: var(--section);
+}
+
+.process__head .h2 {
+	max-width: 22ch;
+}
+
+.steps {
+	display: flex;
+	gap: clamp(10px, 1.5vw, 20px);
+	height: clamp(380px, 38vw, 500px);
+	padding-inline: var(--pad);
+}
+
+.stp {
+	position: relative;
+	flex: 1 1 0;
+	min-width: 0;
+	overflow: hidden;
+	background: #222;
+	color: #fff;
+	text-align: left;
+	cursor: pointer;
+	outline-offset: 4px;
+	transition: flex-grow var(--dur-section) var(--ease-in-out);
+}
+
+.stp.is-active {
+	flex-grow: 4.2;
+	cursor: default;
+	box-shadow: 0 0 0 5px #fff;
+}
+
+.stp .media {
+	position: absolute;
+	inset: 0;
+	background: #222;
+}
+
+.stp .media img {
+	transform: scale(1.06);
+	transition:
+		transform var(--dur-hero) var(--ease-out),
+		filter var(--dur-section) ease;
+	filter: brightness(0.62) saturate(0.85);
+}
+
+.stp.is-active .media img {
+	transform: none;
+	filter: brightness(0.8);
+}
+
+.stp::after {
+	content: '';
+	position: absolute;
+	inset: 0;
+	background: linear-gradient(180deg, rgb(0 0 0 / 0.55) 0%, rgb(0 0 0 / 0) 45%);
+	pointer-events: none;
+}
+
+/* Vertical label shown on collapsed panels */
+.stp__vlabel {
+	position: absolute;
+	inset: 0;
+	z-index: 1;
+	display: grid;
+	place-items: center;
+	font-size: 1.15rem;
+	font-weight: 500;
+	letter-spacing: -0.01em;
+	writing-mode: vertical-rl;
+	transform: rotate(180deg);
+	white-space: nowrap;
+	transition: opacity var(--dur-std) ease;
+}
+
+.stp.is-active .stp__vlabel {
+	opacity: 0;
+}
+
+.stp__body {
+	position: absolute;
+	inset: 0;
+	z-index: 1;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+	padding: clamp(18px, 2.4vw, 30px);
+	width: min(100%, 560px);
+	opacity: 0;
+	transform: translateY(16px);
+	transition:
+		opacity var(--dur-std) ease,
+		transform var(--dur-std) var(--ease-out);
+	pointer-events: none;
+}
+
+.stp.is-active .stp__body {
+	opacity: 1;
+	transform: none;
+	transition-delay: 200ms;
+}
+
+.stp__title {
+	font-size: clamp(1.5rem, 1.1rem + 1.2vw, 2.1rem);
+	font-weight: 500;
+	letter-spacing: -0.03em;
+	line-height: 1.05;
+}
+
+.stp__title .it {
+	display: block;
+	font-size: 0.6em;
+	color: rgb(255 255 255 / 0.75);
+	margin-bottom: 6px;
+}
+
+.stp__text {
+	max-width: 40ch;
+	margin-top: 10px;
+	font-size: var(--fs-sm);
+	color: rgb(255 255 255 / 0.8);
+}
+
+.stp__meta {
+	display: flex;
+	justify-content: space-between;
+	gap: 12px;
+	padding-top: 12px;
+	border-top: 1px solid rgb(255 255 255 / 0.25);
+	font-size: var(--fs-xs);
+	color: rgb(255 255 255 / 0.8);
+}
+
+.process__lede {
+	max-width: 52ch;
+	margin-inline: auto;
+	padding: clamp(48px, 6vw, 72px) var(--pad);
+	text-align: center;
+	font-size: var(--fs-sm);
+	color: rgb(255 255 255 / 0.7);
+}
+
+@media (max-width: 760px) {
+	.process {
+		background: linear-gradient(180deg, var(--mist) 0, var(--mist) 70%, var(--black) 70%);
+	}
+
+	.steps {
+		flex-direction: column;
+		height: auto;
+	}
+
+	.stp {
+		flex: none;
+		height: 76px;
+		transition: height var(--dur-section) var(--ease-in-out);
+	}
+
+	.stp.is-active {
+		height: 400px;
+	}
+
+	.stp__vlabel {
+		writing-mode: horizontal-tb;
+		transform: none;
+		justify-items: start;
+		padding-inline: 20px;
+	}
+}
+
+/* Commitments */
+.values {
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.value {
+	display: flex;
+	flex-direction: column;
+	gap: 14px;
+	padding: 28px clamp(18px, 2vw, 28px) 36px;
+	min-height: 260px;
+}
+
+.value:hover .value__icon {
+	transform: translateY(-3px);
+}
+
+.value__icon {
+	transition: transform var(--dur-micro) var(--spring-standard);
+	width: 26px;
+	height: 26px;
+	color: var(--gold);
+	margin-bottom: clamp(32px, 5vw, 72px);
+}
+
+.value h3 {
+	font-size: 1.05rem;
+	font-weight: 500;
+	letter-spacing: -0.01em;
+}
+
+.value p {
+	font-size: var(--fs-sm);
+	color: rgb(255 255 255 / 0.6);
+}
+
+@media (max-width: 900px) {
+	.values {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+
+@media (max-width: 520px) {
+	.values {
+		grid-template-columns: 1fr;
+	}
+
+	.value {
+		min-height: 0;
+	}
+
+	.value__icon {
+		margin-bottom: 16px;
+	}
+}

@@ -1,0 +1,174 @@
+/* ==========================================================================
+   Motion system: scroll reveals
+   - Hidden states apply only while JS runs AND motion is allowed. If the script
+     never loads, Layout.astro's fail-safe removes `.js` and everything shows.
+   - Reveals are keyframe animations with fill-mode `backwards`: nothing is held
+     after they finish, so hover/pressed transitions on the same element keep working.
+   - Stagger is capped by --stagger-max.
+   ========================================================================== */
+
+[data-reveal] {
+	--stagger: min(calc(var(--i, 0) * var(--stagger-step)), var(--stagger-max));
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	/* Default: fade + 16px rise */
+	.js [data-reveal]:not(.is-in) {
+		opacity: 0;
+	}
+
+	.js [data-reveal].is-in {
+		animation: mm-rise var(--dur-section) var(--spring-gentle) backwards;
+		animation-delay: var(--stagger);
+	}
+
+	/* Image: clip wipe from the bottom with a slight settle (on the <img>, so the
+	   observed frame keeps its full intersection area) */
+	.js [data-reveal='mask']:not(.is-in) {
+		opacity: 1;
+	}
+
+	.js [data-reveal='mask']:not(.is-in) img {
+		clip-path: inset(0 0 100% 0);
+	}
+
+	.js [data-reveal='mask'].is-in {
+		animation: none;
+	}
+
+	.js [data-reveal='mask'].is-in img {
+		animation: mm-unmask var(--dur-hero) var(--spring-standard) backwards;
+		animation-delay: var(--stagger);
+	}
+
+	/* Headings: each line slides up out of its mask */
+	.js [data-reveal='lines']:not(.is-in) {
+		opacity: 1;
+	}
+
+	.js [data-reveal='lines']:not(.is-in) .ln > span {
+		translate: 0 110%;
+	}
+
+	.js [data-reveal='lines'].is-in {
+		animation: none;
+	}
+
+	.js [data-reveal='lines'].is-in .ln > span {
+		animation: mm-line var(--dur-section) var(--spring-gentle) backwards;
+		animation-delay: calc(var(--stagger) + var(--l, 0) * var(--stagger-step));
+	}
+
+	/* Frame rules: line draws, then the gold markers pop */
+	.js [data-reveal='rule']:not(.is-in) {
+		opacity: 1;
+		scale: 0 1;
+	}
+
+	.js [data-reveal='rule']:not(.is-in)::before,
+	.js [data-reveal='rule']:not(.is-in)::after,
+	.js [data-reveal='rule']:not(.is-in) .rule__mk {
+		scale: 0;
+	}
+
+	.js [data-reveal='rule'].is-in {
+		animation: mm-draw var(--dur-section) var(--spring-standard) backwards;
+	}
+
+	.js [data-reveal='rule'].is-in::before,
+	.js [data-reveal='rule'].is-in::after,
+	.js [data-reveal='rule'].is-in .rule__mk {
+		animation: mm-pop var(--dur-std) var(--spring-expressive) backwards;
+		animation-delay: var(--dur-std);
+	}
+
+	/* Intro paragraph: words darken once, in reading order */
+	.js [data-reveal='words']:not(.is-in) {
+		opacity: 1;
+	}
+
+	.js [data-reveal='words'].is-in {
+		animation: none;
+	}
+
+	.js [data-reveal='words']:not(.is-in) .wd {
+		color: var(--grey-2);
+	}
+
+	.js [data-reveal='words'] .wd {
+		transition: color var(--dur-std) ease;
+	}
+
+	.js [data-reveal='words'].is-in .wd {
+		transition-delay: min(calc(var(--wi, 0) * 22ms), var(--stagger-max));
+	}
+
+	/* Footer giant type and marquee band */
+	.js [data-reveal='giant'].is-in {
+		animation: mm-giant var(--dur-hero) var(--spring-gentle) backwards;
+	}
+
+	.js [data-reveal='slide'].is-in {
+		animation: mm-slide var(--dur-hero) var(--spring-gentle) backwards;
+	}
+}
+
+@keyframes mm-rise {
+	from {
+		opacity: 0;
+		translate: 0 16px;
+	}
+}
+
+@keyframes mm-unmask {
+	from {
+		clip-path: inset(0 0 100% 0);
+		scale: 1.08;
+	}
+}
+
+@keyframes mm-line {
+	from {
+		translate: 0 110%;
+	}
+}
+
+@keyframes mm-draw {
+	from {
+		scale: 0 1;
+	}
+}
+
+@keyframes mm-pop {
+	from {
+		scale: 0;
+	}
+}
+
+@keyframes mm-giant {
+	from {
+		opacity: 0;
+		translate: 0 8vh;
+		scale: 0.92;
+	}
+}
+
+@keyframes mm-slide {
+	from {
+		opacity: 0;
+		translate: 6% 0;
+	}
+}
+
+/* ---------- Interaction feedback: pressed states (shared) ---------- */
+
+.btn:active,
+.icon-btn:active,
+.filter:active,
+.cine-pill:active,
+.header-cta:active .header-cta__dot,
+.pill-nav__link:active,
+.to-top:active {
+	scale: 0.96;
+	transition: scale var(--dur-micro) var(--spring-standard);
+}

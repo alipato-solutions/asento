@@ -1,0 +1,58 @@
+/* ==========================================================================
+   Design tokens — Asento brand: ivory, charcoal and gold
+   ========================================================================== */
+
+:root {
+	--white: #ffffff;
+	--ivory: #faf8f4; /* page background, from the Asento cover */
+	--mist: #f3efe8; /* alternate band */
+	--black: #121212; /* logo charcoal */
+	--ink: #161616;
+	--grey: #6d6861;
+	--grey-2: #b7b1a7;
+	--gold: #c1953e; /* logo gold */
+	--gold-deep: #a47b2c;
+	--gold-soft: #d9b874;
+	--on-gold: var(--ink); /* white on gold fails contrast; always use ink */
+	--line: rgb(18 18 18 / 0.09);
+	--line-strong: rgb(18 18 18 / 0.16);
+	--line-dark: rgb(255 255 255 / 0.12);
+
+	--sans: 'Inter Tight Variable', 'Inter Tight', system-ui, -apple-system, 'Segoe UI', sans-serif;
+	--serif: 'Instrument Serif', 'Iowan Old Style', Georgia, serif;
+
+	--fs-xs: 0.78rem;
+	--fs-sm: 0.875rem;
+	--fs-base: 1rem;
+	--fs-h3: clamp(1.25rem, 1.05rem + 0.6vw, 1.6rem);
+	--fs-h2: clamp(2.2rem, 1.3rem + 3vw, 3.9rem);
+	--fs-h1: clamp(2.6rem, 1.1rem + 4.8vw, 5.6rem);
+
+	--frame: 1320px;
+	--pad: clamp(16px, 3vw, 40px);
+	--section: clamp(80px, 10vw, 140px);
+	--header-h: 84px;
+	/* Side gutter for full-bleed sections, lining content up with the frame */
+	--edge: max(var(--pad), calc((100vw - var(--frame)) / 2 + var(--pad)));
+
+	/* ---- Motion tokens (mirrored for JS in src/scripts/motion.ts) ---- */
+	--dur-micro: 150ms; /* hover, press, colour changes */
+	--dur-std: 250ms; /* menus, toggles, panels */
+	--dur-section: 500ms; /* scroll reveals, dialog open */
+	--dur-hero: 700ms; /* large image and hero reveals */
+
+	/* Spring presets, expressed as spring-like curves (no elastic bounce) */
+	--spring-gentle: cubic-bezier(0.22, 1, 0.36, 1); /* smooth settle */
+	--spring-standard: cubic-bezier(0.2, 0.8, 0.2, 1); /* natural, menus & UI */
+	--spring-expressive: cubic-bezier(0.34, 1.32, 0.64, 1); /* slight overshoot, featured only */
+
+	--stagger-step: 80ms;
+	--stagger-max: 480ms; /* longest delay; with durations the full sequence stays under 800ms of waiting */
+
+	/* Legacy aliases used throughout the stylesheet */
+	--ease-out: var(--spring-gentle);
+	--ease-in-out: var(--spring-standard);
+	--ease-back: var(--spring-expressive);
+
+	color-scheme: light;
+}

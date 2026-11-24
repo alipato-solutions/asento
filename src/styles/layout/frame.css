@@ -1,0 +1,105 @@
+/* ==========================================================================
+   Frame — the visible page grid from the reference
+   ========================================================================== */
+
+.frame {
+	position: relative;
+	width: 100%;
+	max-width: var(--frame);
+	margin-inline: auto;
+	border-inline: 1px solid var(--line);
+}
+
+.frame--dark {
+	border-color: var(--line-dark);
+}
+
+.pad {
+	padding-inline: var(--pad);
+}
+
+.section {
+	position: relative;
+	padding-block: var(--section);
+}
+
+.section--flush {
+	padding-block: 0;
+}
+
+.bg-mist {
+	background: var(--mist);
+}
+
+.bg-black {
+	background: var(--black);
+	color: #fff;
+	--line: var(--line-dark);
+	color-scheme: dark;
+}
+
+/* Horizontal rule with gold square markers at both ends */
+.rule {
+	position: relative;
+	height: 1px;
+	background: var(--line);
+	margin-inline: -1px;
+}
+
+.rule::before,
+.rule::after {
+	content: '';
+	position: absolute;
+	top: -2.5px;
+	width: 6px;
+	height: 6px;
+	background: var(--gold);
+	z-index: 2;
+}
+
+.rule::before {
+	left: -3px;
+}
+
+.rule::after {
+	right: -3px;
+}
+
+/* Extra marker points along a rule (positioned with --x) */
+.rule__mk {
+	position: absolute;
+	top: -2.5px;
+	left: var(--x);
+	width: 6px;
+	height: 6px;
+	margin-left: -3px;
+	background: var(--gold);
+	z-index: 2;
+}
+
+.bg-black .rule::before,
+.bg-black .rule::after,
+.bg-black .rule__mk {
+	background: #fff;
+	opacity: 0.6;
+}
+
+/* Bento grids: 1px gaps over a line-coloured background draw the hairlines */
+.bento {
+	display: grid;
+	gap: 1px;
+	background: var(--line);
+}
+
+.bento > * {
+	background: var(--white);
+	min-width: 0;
+}
+
+.bg-mist .bento > * {
+	background: var(--mist);
+}
+
+.bg-black .bento > * {
+	background: var(--black);
+}

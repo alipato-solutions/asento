@@ -1,0 +1,17 @@
+/* ---------- Media ---------- */
+
+.media {
+	position: relative;
+	display: block;
+	overflow: hidden;
+	background: #e9e4da;
+}
+
+.media img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	transition: transform var(--dur-hero) var(--ease-out);
+}
+
+/* Parallax images are oversized and shifted with the `translate` property */

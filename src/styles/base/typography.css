@@ -1,0 +1,79 @@
+/* ---------- Typography ---------- */
+
+.h2 {
+	font-weight: 500;
+	font-size: var(--fs-h2);
+	line-height: 1.02;
+	letter-spacing: -0.035em;
+	text-wrap: balance;
+}
+
+.it {
+	font-family: var(--serif);
+	font-style: italic;
+	font-weight: 400;
+	letter-spacing: -0.01em;
+}
+
+.h2 .it {
+	font-size: 1.06em;
+}
+
+.kicker {
+	font-family: var(--serif);
+	font-style: italic;
+	font-size: 0.95rem;
+	color: var(--grey);
+}
+
+.muted {
+	color: var(--grey);
+}
+
+.small {
+	font-size: var(--fs-sm);
+}
+
+/* Heading made of masked lines that slide up */
+.lines .ln {
+	display: block;
+	overflow: hidden;
+	padding-bottom: 0.08em;
+	margin-bottom: -0.08em;
+}
+
+.lines .ln > span {
+	display: block;
+}
+
+/* Section head: heading on the left, short text on the right */
+.head {
+	display: grid;
+	grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+	align-items: end;
+	gap: 24px 48px;
+	padding-bottom: clamp(40px, 5vw, 64px);
+}
+
+.head p {
+	justify-self: end;
+	max-width: 36ch;
+	font-size: var(--fs-sm);
+	color: var(--grey);
+}
+
+.head--center {
+	grid-template-columns: 1fr;
+	justify-items: center;
+	text-align: center;
+}
+
+@media (max-width: 760px) {
+	.head {
+		grid-template-columns: 1fr;
+	}
+
+	.head p {
+		justify-self: start;
+	}
+}

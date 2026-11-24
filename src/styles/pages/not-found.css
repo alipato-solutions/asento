@@ -1,0 +1,17 @@
+/* ==========================================================================
+   404
+   ========================================================================== */
+
+.not-found {
+	min-height: 100svh;
+	display: grid;
+	align-content: center;
+	justify-items: start;
+	gap: 28px;
+	padding: calc(var(--header-h) + 40px) var(--pad) 80px;
+}
+
+.not-found .kicker {
+	font-size: 1.2rem;
+	color: var(--gold);
+}
